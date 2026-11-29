@@ -7,7 +7,8 @@ namespace Doom.Systems;
 /// <summary>
 /// Plays death and explosion frames, and the frames of short effects (puffs, blood, fog). An exploding thing deals
 /// its <see cref="Explosive.PendingDamage"/> on its third frame. At the end the thing is removed
-/// (<see cref="ThingInfo.RemoveAfterDeath"/>) or stays as a corpse (<see cref="ThingState.Dead"/>).
+/// (<see cref="ThingInfo.RemoveAfterDeath"/>) or stays as a corpse (<see cref="ThingState.Dead"/>); a monster's corpse
+/// tells <see cref="Level.OnMonsterDead"/>, which starts the boss specials.
 /// </summary>
 public sealed class DyingSystem(Level level) : EntitySystem
 {
@@ -57,9 +58,15 @@ public sealed class DyingSystem(Level level) : EntitySystem
                     continue;
 
                 if (info.RemoveAfterDeath)
+                {
                     level.Remove(entities[i]);
+                }
                 else
+                {
                     thing.State = ThingState.Dead;
+                    if (info.Monster != null)
+                        level.OnMonsterDead(info);
+                }
             }
         }
     }

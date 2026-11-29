@@ -9,8 +9,20 @@ WAD file at run time. **The WAD is not part of this repository** (`*.wad` is git
 
 ## Getting a WAD
 
-Use the shareware `DOOM1.WAD` (version 1.9, 4 196 020 bytes; episode 1, maps E1M1-E1M9). id Software released it for
-free distribution. Then either:
+The quickest free option is [Freedoom](https://freedoom.github.io) Phase 1 (`freedoom1.wad`, BSD licence): a free
+replacement for The Ultimate Doom's data, four episodes (E1M1-E4M9) in the same format. From the repository root:
+
+```powershell
+./Examples/Doom/get-freedoom.ps1
+./run-game.ps1 Doom
+```
+
+[`get-freedoom.ps1`](get-freedoom.ps1) (in this folder) downloads the official 0.13.0 release from
+[GitHub](https://github.com/freedoom/freedoom/releases/tag/v0.13.0) (24 MB), checks its SHA-256 and extracts
+`freedoom1.wad` to `Examples/Doom/wad/`. Every build of Doom copies `wad/*.wad` to `wad/` next to `Doom.exe`.
+
+Or use the shareware `DOOM1.WAD` (version 1.9, 4 196 020 bytes; episode 1, maps E1M1-E1M9). id Software released it
+for free distribution. It wins over Freedoom when both are found. Then either:
 
 - put it next to `Doom.exe` (`Examples/Doom/bin/<Configuration>/net11.0/`), or in a `wad` folder there or in the
   working directory, or
@@ -24,7 +36,7 @@ Without a WAD the game shows the places it searched and quits on ESC.
 dotnet run --project Examples/Launcher
 ```
 
-Pick **Doom (needs DOOM1.WAD)** in the launcher, or on Windows run `pwsh -File run-game.ps1 Doom`. At start-up the game
+Pick **Doom (needs DOOM1.WAD or Freedoom)** in the launcher, or on Windows run `pwsh -File run-game.ps1 Doom`. At start-up the game
 asks for a resolution: **1** (or ENTER) for 160 × 100 in a 6 × 12 font, **2** for Doom's own 320 × 200 in a 3 × 6 font
 (320 console columns, same window size in conhost; the HUD text is half as big). `--resolution 160x100` or
 `--resolution 320x200` skips the question:
@@ -76,7 +88,10 @@ report 24-bit colour (`COLORTERM`) gets the dither; `CONSOLE_ENGINE_COLORS=truec
 - Play at 35 tics per second: movement with sliding, steps and gravity; doors (keyed too), lifts, floors, stairs,
   ceilings, crushers, teleports, exits, light specials, damaging and secret sectors; weapons from fist to BFG;
   pickups and power-ups; monsters that wake on sight or sound, chase, open doors, shoot, throw fireballs, bite and
-  charge; barrels that explode; kills, items, secrets and an intermission between maps.
+  charge; the Cyberdemon (rocket volleys) and the Spider Mastermind (bullet volleys), both unhurt by explosions;
+  Doom's boss deaths (E1M8's floor tagged 666 lowers when the last Baron dies, E2M8 and E3M8 end with their boss,
+  E4M6 opens its doors tagged 666, E4M8 lowers its floors tagged 666, `BossDeath`); barrels that explode; kills,
+  items, secrets and an intermission between maps.
 
 ## Two views: BSP and 3D mesh
 
@@ -104,10 +119,10 @@ Doom's, not a port of its code. The exact numbers are in
 
 | Folder | What |
 |---|---|
-| `Wad/` | `WadFile` (directory and lumps), `WadLocator` (where the WAD is looked for) |
+| `Wad/` | `WadFile` (directory and lumps), `WadLocator` (where the WAD is looked for: `DOOM_WAD`, `DOOM1.WAD`, then `freedoom1.wad`) |
 | `Graphics/` | `Palette`, `Picture` (patch format), `Texture`/`Flat`, `TextureLibrary`, `SpriteLibrary`, `ConsoleShades` (256 → 16 colours with dithering) |
 | `Maps/` | `Map` and its geometry types, `MapLoader`, `MapNames` (map order) |
-| `Play/` | `Level` (split into movement and map collision, combat, monster rules, the player and specials), `Player`, `ThingTypes`/`ThingInfo`, `Animator`, `Weapons`, `LineActions`, `SectorMover` |
+| `Play/` | `Level` (split into movement and map collision, combat, monster rules, the player and specials), `Player`, `ThingTypes`/`ThingInfo`, `Animator`, `Weapons`, `LineActions`, `SectorMover`, `BossDeath` (what a boss's death starts) |
 | `Components/` | The ECS components of a thing: `Thing` (kind, flags, state, health), `Body` (position, footprint, sector), `Momentum`, `Animation`, `Monster`, `Missile`, `Explosive`, `Collectible` |
 | `Systems/` | One tic of the things: `PickupSystem`, `MonsterSystem`, `MissileSystem`, `DyingSystem`, `StaticThingSystem`. `Level.Tick` runs them after the player |
 | `Rendering/` | `IViewRenderer` (`ViewMode`), `WorldRenderer` (BSP), `WeaponRenderer`, `Automap`, `Hud`, `Presenter`, `FrameBuffer`, `Camera` |
@@ -115,4 +130,7 @@ Doom's, not a port of its code. The exact numbers are in
 | `Scenes/` | `TitleScene`, `LevelScene`, `IntermissionScene`, `MissingWadScene` |
 
 Tests (`Examples/Doom.Tests`) build a tiny WAD in memory (`Fakes/TestWad`) with two rooms and a door, and play it tic
-by tic. No real game data is needed.
+by tic. No real game data is needed. `RealWadTests` plays every map of a real WAD for 10 seconds and renders both
+views; it runs when `WadLocator` finds one, else it is ignored, as in CI. After `get-freedoom.ps1` it always runs
+(about 15 s), because the build copies `wad/freedoom1.wad` into the test output too. All 36 Freedoom 0.13.0 maps
+pass.

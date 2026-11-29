@@ -15,6 +15,9 @@ public static class ThingTypes
 
     public const int PlayerStart = 1;
     public const int TeleportDestination = 14;
+    public const int BaronOfHell = 3003;
+    public const int Cyberdemon = 16;
+    public const int SpiderMastermind = 7;
 
     //**********************************************************
     //** spawned during play
@@ -179,7 +182,7 @@ public static class ThingTypes
                 MeleeDamageMax = 60, Missile = CacodemonBall, WalkFrames = "A", AttackFrames = "BCD", PainFrames = "E"
             }
         });
-        Add(3003, new ThingInfo
+        Add(BaronOfHell, new ThingInfo
         {
             Sprite = "BOSS", Frames = "AB", Radius = 24, Height = 64, Health = 1000, Flags = monster,
             DeathFrames = "IJKLMNO",
@@ -187,6 +190,28 @@ public static class ThingTypes
             {
                 Speed = 2.7f, PainChance = 50, Attack = MonsterAttack.MeleeOrMissile, MeleeDamageMin = 10,
                 MeleeDamageMax = 80, Missile = BaronFireball, AttackFrames = "EFG", PainFrames = "H"
+            }
+        });
+
+        const ThingFlags boss = monster | ThingFlags.NoRadiusDamage;
+        Add(Cyberdemon, new ThingInfo
+        {
+            Sprite = "CYBR", Frames = "AB", Radius = 40, Height = 110, Health = 4000, Flags = boss,
+            DeathFrames = "HIJKLMNOP",
+            Monster = new MonsterInfo
+            {
+                Speed = 5, PainChance = 20, Attack = MonsterAttack.Missile, Missile = Rocket,
+                AttackFrames = "EFEFEF", FireFrames = "F", PainFrames = "G"
+            }
+        });
+        Add(SpiderMastermind, new ThingInfo
+        {
+            Sprite = "SPID", Frames = "AB", Radius = 128, Height = 100, Health = 3000, Flags = boss,
+            DeathFrames = "JKLMNOPQRS",
+            Monster = new MonsterInfo
+            {
+                Speed = 4, PainChance = 40, Attack = MonsterAttack.Hitscan, Pellets = 3, DamageMin = 3,
+                DamageMax = 15, WalkFrames = "ABCDEF", AttackFrames = "AGHGH", FireFrames = "GH", PainFrames = "I"
             }
         });
 

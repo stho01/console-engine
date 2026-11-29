@@ -5,8 +5,9 @@ using System.IO;
 namespace Doom.Wad;
 
 /// <summary>
-/// Finds the WAD to play: the path in the <c>DOOM_WAD</c> environment variable, else <c>DOOM1.WAD</c> (or
-/// <c>doom1.wad</c>) next to the exe, in the working directory, or in a <c>wad</c> folder in either.
+/// Finds the WAD to play: the path in the <c>DOOM_WAD</c> environment variable, else the shareware <c>DOOM1.WAD</c>,
+/// else Freedoom's <c>freedoom1.wad</c> (what <c>Examples/Doom/get-freedoom.ps1</c> downloads), each in upper or lower
+/// case, next to the exe, in the working directory, or in a <c>wad</c> folder in either.
 /// </summary>
 public static class WadLocator
 {
@@ -16,6 +17,9 @@ public static class WadLocator
 
     public const string EnvironmentVariable = "DOOM_WAD";
     public const string ShareWareName = "DOOM1.WAD";
+    public const string FreedoomName = "FREEDOOM1.WAD";
+
+    private static readonly string[] FileNames = [ShareWareName, FreedoomName];
 
     //**********************************************************
     //** public methods
@@ -29,12 +33,15 @@ public static class WadLocator
         if (!string.IsNullOrWhiteSpace(fromEnvironment))
             candidates.Add(fromEnvironment);
 
-        foreach (var folder in new[] { AppContext.BaseDirectory, Directory.GetCurrentDirectory() })
+        foreach (var fileName in FileNames)
         {
-            candidates.Add(Path.Combine(folder, ShareWareName));
-            candidates.Add(Path.Combine(folder, ShareWareName.ToLowerInvariant()));
-            candidates.Add(Path.Combine(folder, "wad", ShareWareName));
-            candidates.Add(Path.Combine(folder, "wad", ShareWareName.ToLowerInvariant()));
+            foreach (var folder in new[] { AppContext.BaseDirectory, Directory.GetCurrentDirectory() })
+            {
+                candidates.Add(Path.Combine(folder, fileName));
+                candidates.Add(Path.Combine(folder, fileName.ToLowerInvariant()));
+                candidates.Add(Path.Combine(folder, "wad", fileName));
+                candidates.Add(Path.Combine(folder, "wad", fileName.ToLowerInvariant()));
+            }
         }
 
         return candidates;

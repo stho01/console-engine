@@ -68,7 +68,7 @@ team's process differs.
 | Doom | TAB / PAGE UP, PAGE DOWN / F11 | Automap on/off / automap zoom / next gamma level | `LevelScene.ReadToggles` |
 | Doom | V (in a level) | Switch the view between Doom's BSP renderer and the engine's 3D mesh renderer (`ConsoleEngine.Rendering3D`); stays for the next maps | `LevelScene.ReadToggles`, `DoomGame.ViewMode` |
 | Doom | ESC | In a level or between maps: back to the title. On the title or the missing-WAD screen: quit | `LevelScene`, `TitleScene` |
-| Doom (no code) | Put `DOOM1.WAD` next to `Doom.exe`, or set `DOOM_WAD` | Gives the game a WAD to play | `WadLocator` |
+| Doom (no code) | Run `Examples/Doom/get-freedoom.ps1` and rebuild (free Freedoom WAD), put `DOOM1.WAD` next to `Doom.exe`, or set `DOOM_WAD` | Gives the game a WAD to play | `WadLocator` |
 | Scripted | ←→↑↓ | Move the player | `player.lua` |
 | Scripted | `F5` | Reload all Lua scripts from the output folder | `ScriptReloadSystem` → `LuaRuntime.ReloadAll` |
 | Scripted | ESC | Quit (`Stop()`) | `ScriptedGame.OnUpdate` |

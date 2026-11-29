@@ -46,7 +46,10 @@ public enum ThingFlags
     NoBlood = 2048,
 
     /// <summary>Flies at its own height instead of walking on the floor.</summary>
-    Float = 4096
+    Float = 4096,
+
+    /// <summary>Not hurt by explosions (the Cyberdemon and the Spider Mastermind).</summary>
+    NoRadiusDamage = 8192
 }
 
 public enum PickupKind
@@ -113,7 +116,10 @@ public enum MonsterAttack
     MeleeOrMissile,
 
     /// <summary>Flies at the target and bites on contact.</summary>
-    Charge
+    Charge,
+
+    /// <summary>Only throws <see cref="MonsterInfo.Missile"/>, at any range (the Cyberdemon's rockets).</summary>
+    Missile
 }
 
 /// <summary>The monster part of a <see cref="ThingInfo"/>: speed, attack and animation frame letters.</summary>
@@ -140,8 +146,14 @@ public sealed class MonsterInfo
 
     public string WalkFrames { get; init; } = "ABCD";
 
-    /// <summary>Attack animation; the shot or blow happens on the last frame.</summary>
+    /// <summary>
+    /// Attack animation; the shot or blow happens on the last frame, or on every frame whose letter is in
+    /// <see cref="FireFrames"/> when that is set.
+    /// </summary>
     public string AttackFrames { get; init; }
+
+    /// <summary>Frame letters of <see cref="AttackFrames"/> that each fire a shot (a volley), or null.</summary>
+    public string FireFrames { get; init; }
 
     public string PainFrames { get; init; }
 

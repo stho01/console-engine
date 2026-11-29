@@ -330,7 +330,10 @@ public sealed class MonsterSystem(Level level) : EntitySystem
         Animator.Play(ref mind.Animation, mind.Info, AnimationClip.Attack, AttackFrameTics, false);
     }
 
-    /// <summary>Faces the target through the wind-up; the blow, shot or throw comes as the last frame shows.</summary>
+    /// <summary>
+    /// Faces the target through the wind-up; the blow, shot or throw comes as the last frame shows, or as each of
+    /// <see cref="MonsterInfo.FireFrames"/> shows.
+    /// </summary>
     private void TickAttack(in Mind mind, ThingInfo info)
     {
         var target = mind.Monster.Target;
@@ -343,7 +346,7 @@ public sealed class MonsterSystem(Level level) : EntitySystem
 
         ref var animation = ref mind.Animation;
         var changed = Animator.Advance(ref animation, info);
-        if (hasTarget && changed && animation.FrameIndex == animation.FrameCount - 1)
+        if (hasTarget && changed && IsFireFrame(info.Monster, animation))
             Strike(mind, info.Monster, target);
         if (hasTarget && animation.FrameCount == 1 && animation.TicsLeft == AttackFrameTics - 1)
             Strike(mind, info.Monster, target);
@@ -354,6 +357,11 @@ public sealed class MonsterSystem(Level level) : EntitySystem
         mind.Monster.AttackCooldown = level.RandomRange(8, 24);
         Level.StartChasing(ref mind.Thing, ref animation);
     }
+
+    private static bool IsFireFrame(MonsterInfo info, in Animation animation) =>
+        info.FireFrames == null
+            ? animation.FrameIndex == animation.FrameCount - 1
+            : info.FireFrames.IndexOf(animation.Frame) >= 0;
 
     private void Strike(in Mind mind, MonsterInfo info, Entity target)
     {
@@ -386,6 +394,9 @@ public sealed class MonsterSystem(Level level) : EntitySystem
                         level.RandomRange(info.MeleeDamageMin, info.MeleeDamageMax));
                 else if (info.Missile != null)
                     level.SpawnMissile(mind.Entity, info.Missile, aim, target);
+                break;
+            case MonsterAttack.Missile:
+                level.SpawnMissile(mind.Entity, info.Missile, aim, target);
                 break;
             case MonsterAttack.Charge:
                 mind.Thing.State = ThingState.Charge;

@@ -24,6 +24,6 @@ internal static class GameCatalog
         new("Kartster (3D)", "Kartster",
             "Menus arrows Enter Esc (MODE race or time trial); race W gas, S brake, A D steer, Space handbrake, " +
             "E power-up (T throw, B drop), R restart, Enter/Esc pause; G GPU, C 24-bit"),
-        new("Doom (needs DOOM1.WAD)", "Doom", "W S A D move, arrows turn, Space fire, E use, Tab map")
+        new("Doom (needs DOOM1.WAD or Freedoom)", "Doom", "W S A D move, arrows turn, Space fire, E use, Tab map")
     ];
 }

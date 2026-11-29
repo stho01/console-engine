@@ -70,7 +70,7 @@ Every name in `docs/agent/` is grep-able. Search for the identifier you are inte
 | `Launcher.Tests` | `Examples/Launcher.Tests/` | NUnit 5 | Launcher |
 | `EternalDigger.Tests` | `Examples/EternalDigger.Tests/` | NUnit 5, hand-written `Fakes/FakeConsoleHandler` | EternalDigger |
 | `SkyStack.Tests` | `Examples/SkyStack.Tests/` | NUnit 5, hand-written `Fakes/FakeConsoleHandler` | SkyStack |
-| `Doom.Tests` | `Examples/Doom.Tests/` | NUnit 5, `Fakes/TestWad` (a WAD built in memory), `Fakes/FakeConsoleHandler`; thing systems run through `Level.Tick` | Doom |
+| `Doom.Tests` | `Examples/Doom.Tests/` | NUnit 5, `Fakes/TestWad` (a WAD built in memory), `Fakes/FakeConsoleHandler`; thing systems run through `Level.Tick`; `RealWadTests` plays every map of a real WAD, ignored when `WadLocator` finds none (CI) | Doom |
 | `Starguard.Tests` | `Examples/Starguard.Tests/` | NUnit 5, no mocks: systems run on a real `World` | Starguard |
 | `Kartster.Tests` | `Examples/Kartster.Tests/` | NUnit 5 | Kartster |
 | `ConsoleEngine.Tests` | `ConsoleEngine.Tests/` | NUnit 5, hand-written fakes in `Fakes/` | ConsoleEngine, Scripting |
@@ -140,6 +140,13 @@ same when double-clicked. A new game is added to `run-game.ps1`'s `ValidateSet`:
 
 ```bash
 pwsh -File run-game.ps1 Scripted
+```
+
+Doom needs a WAD, which is not in the repository. `Examples/Doom/get-freedoom.ps1` downloads the free, BSD-licensed Freedoom Phase 1
+(`freedoom1.wad`, SHA-256 checked) to `Examples/Doom/wad/` (gitignored); building Doom copies it next to the exe:
+
+```bash
+pwsh -File Examples/Doom/get-freedoom.ps1
 ```
 
 ## Folder structure
@@ -259,17 +266,19 @@ Examples/
                                   WadLocator), Graphics/ (Palette, Picture, Texture/Flat, TextureLibrary, SpriteLibrary,
                                   ConsoleShades), Maps/ (Map, MapLoader, MapNames), Play/ (Level partials: the map,
                                   collision, damage and specials; Player, ThingTypes/ThingInfo, Animator, Weapons,
-                                  LineActions, SectorMover), Components/ (Thing, Body, Momentum, Animation, Monster,
-                                  Missile, Explosive, Tags), Systems/ (PickupSystem, MonsterSystem, MissileSystem,
-                                  DyingSystem, StaticThingSystem; run by Level.Tick), Rendering/ (IViewRenderer + ViewMode,
-                                  WorldRenderer (BSP), WeaponRenderer, Automap, Hud, Presenter, FrameBuffer, Camera;
+                                  LineActions, SectorMover, BossDeath), Components/ (Thing, Body, Momentum,
+                                  Animation, Monster, Missile, Explosive, Tags), Systems/ (PickupSystem,
+                                  MonsterSystem, MissileSystem, DyingSystem, StaticThingSystem; run by Level.Tick),
+                                  Rendering/ (IViewRenderer + ViewMode, WorldRenderer (BSP), WeaponRenderer, Automap,
+                                  Hud, Presenter, FrameBuffer, Camera;
                                   Meshes/: MeshRenderer on ConsoleEngine.Rendering3D, LevelMeshes, Visibility,
                                   SubsectorPolygons, ConvexPolygon, TextureCache, SpriteMeshes, MeshBuilder,
                                   PaletteQuantizer), Scenes/, GameAssets,
                                   Layout (Standard 160×100 / High 320×200), ResolutionPrompt (start-up choice),
-                                  DoomTexts, README.md
+                                  DoomTexts, README.md, get-freedoom.ps1 (downloads the free Freedoom WAD to wad/)
   Doom.Tests/                     WAD, graphics, map, level (tic by tic), rendering (both layouts), mesh rendering,
-                                  Layout and ResolutionPrompt tests on Fakes/TestWad
+                                  Layout, ResolutionPrompt and BossTests on Fakes/TestWad; RealWadTests (every map of
+                                  a real WAD, ignored without one)
   TerraForM/Scenes/               GameScene, MenuScene, InputNameScene
   TerraForM/Commands/             Command, Move, Plant, Wait
   TerraForM/Assets/               Maps/*.txt, Sprites/*.sprite + SpritePaths.cs (paths), Texts/HudTexts.cs,
