@@ -10,7 +10,7 @@ using Doom.Wad;
 namespace Doom;
 
 /// <summary>
-/// Plays the levels of a Doom WAD (the shareware <c>DOOM1.WAD</c>) in the console. The WAD is not part of the
+/// Plays the levels of a Doom WAD (the shareware <c>DOOM1.WAD</c> or Freedoom's <c>freedoom1.wad</c>) in the console. The WAD is not part of the
 /// repository: <see cref="WadLocator"/> finds it at start-up, and every level, texture and sprite comes from it.
 /// The rendering and game code are this example's own. Starts on the <see cref="TitleScene"/>, or the
 /// <see cref="MissingWadScene"/> when no WAD is found or it can't be read. Asks for 24-bit colour; C toggles it.

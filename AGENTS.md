@@ -70,7 +70,7 @@ Every name in `docs/agent/` is grep-able. Search for the identifier you are inte
 | `Launcher.Tests` | `Examples/Launcher.Tests/` | NUnit 5 | Launcher |
 | `EternalDigger.Tests` | `Examples/EternalDigger.Tests/` | NUnit 5, hand-written `Fakes/FakeConsoleHandler` | EternalDigger |
 | `SkyStack.Tests` | `Examples/SkyStack.Tests/` | NUnit 5, hand-written `Fakes/FakeConsoleHandler` | SkyStack |
-| `Doom.Tests` | `Examples/Doom.Tests/` | NUnit 5, `Fakes/TestWad` (a WAD built in memory), `Fakes/FakeConsoleHandler`; thing systems run through `Level.Tick` | Doom |
+| `Doom.Tests` | `Examples/Doom.Tests/` | NUnit 5, `Fakes/TestWad` (a WAD built in memory), `Fakes/FakeConsoleHandler`; thing systems run through `Level.Tick`; `RealWadTests` plays every map of a real WAD, ignored when `WadLocator` finds none (CI) | Doom |
 | `Starguard.Tests` | `Examples/Starguard.Tests/` | NUnit 5, no mocks: systems run on a real `World` | Starguard |
 | `Kartster.Tests` | `Examples/Kartster.Tests/` | NUnit 5 | Kartster |
 | `ConsoleEngine.Tests` | `ConsoleEngine.Tests/` | NUnit 5, hand-written fakes in `Fakes/` | ConsoleEngine, Scripting |
@@ -142,6 +142,13 @@ same when double-clicked. A new game is added to `run-game.ps1`'s `ValidateSet`:
 pwsh -File run-game.ps1 Scripted
 ```
 
+Doom needs a WAD, which is not in the repository. `get-freedoom.ps1` downloads the free, BSD-licensed Freedoom Phase 1
+(`freedoom1.wad`, SHA-256 checked) to `Examples/Doom/wad/` (gitignored); building Doom copies it next to the exe:
+
+```bash
+pwsh -File get-freedoom.ps1
+```
+
 ## Folder structure
 
 ```
@@ -150,6 +157,7 @@ ConsoleEngine.sln
 coverage.runsettings              coverlet settings for `dotnet test` coverage
 dotnet-tools.json                 local tools (ReportGenerator)
 run-game.ps1                      build an example and start it in conhost
+get-freedoom.ps1                  download the free Freedoom WAD to Examples/Doom/wad/ (for Doom)
 AGENTS.md / CLAUDE.md             agent instructions (CLAUDE.md imports AGENTS.md)
 docs/agent/                       support/triage docs for agents (01–09 + README)
 docs/design/                      design plans (ecs-plan.md, physics-plan.md, eternal-digger.md,
@@ -269,7 +277,8 @@ Examples/
                                   Layout (Standard 160×100 / High 320×200), ResolutionPrompt (start-up choice),
                                   DoomTexts, README.md
   Doom.Tests/                     WAD, graphics, map, level (tic by tic), rendering (both layouts), mesh rendering,
-                                  Layout and ResolutionPrompt tests on Fakes/TestWad
+                                  Layout and ResolutionPrompt tests on Fakes/TestWad; RealWadTests (every map of
+                                  a real WAD, ignored without one)
   TerraForM/Scenes/               GameScene, MenuScene, InputNameScene
   TerraForM/Commands/             Command, Move, Plant, Wait
   TerraForM/Assets/               Maps/*.txt, Sprites/*.sprite + SpritePaths.cs (paths), Texts/HudTexts.cs,

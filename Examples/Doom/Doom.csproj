@@ -14,6 +14,11 @@
       <ProjectReference Include="..\..\ConsoleEngine.Rendering3D\ConsoleEngine.Rendering3D.csproj" />
     </ItemGroup>
 
+    <!-- A WAD in wad/ (get-freedoom.ps1 puts freedoom1.wad there) is copied next to Doom.exe. *.wad is gitignored -->
+    <ItemGroup>
+      <None Update="wad\*.wad" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
     <ItemGroup>
       <InternalsVisibleTo Include="Doom.Tests" />
     </ItemGroup>

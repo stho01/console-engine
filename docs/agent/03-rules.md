@@ -756,7 +756,10 @@ are pixels and seconds. World pixels grow downwards: floor `n` lies on world row
 ## Doom (`Examples/Doom`)
 
 Plays the maps of a Doom WAD. The WAD is **not part of the repository** (`*.wad` is gitignored): the user puts the
-shareware `DOOM1.WAD` next to `Doom.exe`, or sets `DOOM_WAD` to its path (`WadLocator.Candidates`). Every level,
+shareware `DOOM1.WAD` next to `Doom.exe`, runs `get-freedoom.ps1` (downloads Freedoom 0.13.0, checks the zip's SHA-256,
+extracts `freedoom1.wad` to `Examples/Doom/wad/`, which the build copies to `wad/` next to `Doom.exe`), or sets
+`DOOM_WAD` to its path. `WadLocator.Candidates` order: `DOOM_WAD`, then `DOOM1.WAD`, then `FREEDOOM1.WAD`, each in upper
+and lower case, in the exe folder, the working directory and a `wad` folder in either. Every level,
 texture, flat, sprite, palette and light table comes from that file at start-up (`GameAssets.Load`). The renderer and
 game rules are the example's own code, approximating Doom's; units are Doom's world units and tics (1/35 s).
 
