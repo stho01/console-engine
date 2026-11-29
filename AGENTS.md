@@ -142,11 +142,11 @@ same when double-clicked. A new game is added to `run-game.ps1`'s `ValidateSet`:
 pwsh -File run-game.ps1 Scripted
 ```
 
-Doom needs a WAD, which is not in the repository. `get-freedoom.ps1` downloads the free, BSD-licensed Freedoom Phase 1
+Doom needs a WAD, which is not in the repository. `Examples/Doom/get-freedoom.ps1` downloads the free, BSD-licensed Freedoom Phase 1
 (`freedoom1.wad`, SHA-256 checked) to `Examples/Doom/wad/` (gitignored); building Doom copies it next to the exe:
 
 ```bash
-pwsh -File get-freedoom.ps1
+pwsh -File Examples/Doom/get-freedoom.ps1
 ```
 
 ## Folder structure
@@ -157,7 +157,6 @@ ConsoleEngine.sln
 coverage.runsettings              coverlet settings for `dotnet test` coverage
 dotnet-tools.json                 local tools (ReportGenerator)
 run-game.ps1                      build an example and start it in conhost
-get-freedoom.ps1                  download the free Freedoom WAD to Examples/Doom/wad/ (for Doom)
 AGENTS.md / CLAUDE.md             agent instructions (CLAUDE.md imports AGENTS.md)
 docs/agent/                       support/triage docs for agents (01–09 + README)
 docs/design/                      design plans (ecs-plan.md, physics-plan.md, eternal-digger.md,
@@ -276,7 +275,7 @@ Examples/
                                   SubsectorPolygons, ConvexPolygon, TextureCache, SpriteMeshes, MeshBuilder,
                                   PaletteQuantizer), Scenes/, GameAssets,
                                   Layout (Standard 160×100 / High 320×200), ResolutionPrompt (start-up choice),
-                                  DoomTexts, README.md
+                                  DoomTexts, README.md, get-freedoom.ps1 (downloads the free Freedoom WAD to wad/)
   Doom.Tests/                     WAD, graphics, map, level (tic by tic), rendering (both layouts), mesh rendering,
                                   Layout, ResolutionPrompt and BossTests on Fakes/TestWad; RealWadTests (every map of
                                   a real WAD, ignored without one)

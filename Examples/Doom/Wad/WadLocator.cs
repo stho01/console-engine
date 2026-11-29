@@ -6,8 +6,8 @@ namespace Doom.Wad;
 
 /// <summary>
 /// Finds the WAD to play: the path in the <c>DOOM_WAD</c> environment variable, else the shareware <c>DOOM1.WAD</c>,
-/// else Freedoom's <c>freedoom1.wad</c> (what <c>get-freedoom.ps1</c> downloads), each in upper or lower case, next to
-/// the exe, in the working directory, or in a <c>wad</c> folder in either.
+/// else Freedoom's <c>freedoom1.wad</c> (what <c>Examples/Doom/get-freedoom.ps1</c> downloads), each in upper or lower
+/// case, next to the exe, in the working directory, or in a <c>wad</c> folder in either.
 /// </summary>
 public static class WadLocator
 {

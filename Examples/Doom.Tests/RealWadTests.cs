@@ -10,7 +10,7 @@ namespace Doom.Tests;
 /// <summary>
 /// Plays every map of a real WAD for a few seconds and renders it with both views. Needs a WAD where
 /// <see cref="WadLocator"/> looks (set <c>DOOM_WAD</c>, e.g. to <c>Examples/Doom/wad/freedoom1.wad</c> after
-/// <c>get-freedoom.ps1</c>); ignored without one, as in CI.
+/// <c>Examples/Doom/get-freedoom.ps1</c>); ignored without one, as in CI.
 /// </summary>
 [Category("RealWad")]
 public class RealWadTests

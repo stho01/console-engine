@@ -13,11 +13,11 @@ The quickest free option is [Freedoom](https://freedoom.github.io) Phase 1 (`fre
 replacement for The Ultimate Doom's data, four episodes (E1M1-E4M9) in the same format. From the repository root:
 
 ```powershell
-./get-freedoom.ps1
+./Examples/Doom/get-freedoom.ps1
 ./run-game.ps1 Doom
 ```
 
-`get-freedoom.ps1` downloads the official 0.13.0 release from
+[`get-freedoom.ps1`](get-freedoom.ps1) (in this folder) downloads the official 0.13.0 release from
 [GitHub](https://github.com/freedoom/freedoom/releases/tag/v0.13.0) (24 MB), checks its SHA-256 and extracts
 `freedoom1.wad` to `Examples/Doom/wad/`. Every build of Doom copies `wad/*.wad` to `wad/` next to `Doom.exe`.
 

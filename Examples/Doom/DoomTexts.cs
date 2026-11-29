@@ -30,8 +30,8 @@ public static class DoomTexts
 
     public const string MissingWadTitle = "NO DOOM WAD FOUND";
     public const string MissingWadLine1 = "This example plays the levels of a Doom WAD, which is not part of";
-    public const string MissingWadLine2 = "this repository. Run get-freedoom.ps1 for the free Freedoom WAD, or put";
-    public const string MissingWadLine3 = "DOOM1.WAD (shareware v1.9) next to Doom.exe, or set the DOOM_WAD";
+    public const string MissingWadLine2 = "this repository. Run Examples/Doom/get-freedoom.ps1 for the free Freedoom WAD,";
+    public const string MissingWadLine3 = "or put DOOM1.WAD (shareware v1.9) next to Doom.exe, or set the DOOM_WAD";
     public const string MissingWadLine4 = "environment variable to its full path. Places searched:";
     public const string MissingWadQuit = "ESC quit";
     public const string BadWadTitle = "COULD NOT LOAD THE WAD";

@@ -396,7 +396,7 @@ Applies to code that loads through `GameBase.Assets` (TerraForM, TerraForM.Ecs, 
 won't open", "I can't find the exit". Rules: [03 § Doom](03-rules.md#doom).
 
 1. `NO DOOM WAD FOUND` → the WAD is not shipped with the repository. Run [Q18](07-checks.md#q18). Run
-   `get-freedoom.ps1` in the repository root and rebuild (free Freedoom WAD), or put the shareware `DOOM1.WAD` next to
+   `Examples/Doom/get-freedoom.ps1` and rebuild (free Freedoom WAD), or put the shareware `DOOM1.WAD` next to
    `Doom.exe` (or in a `wad` folder there), or set `DOOM_WAD` to its full path
    (`WadLocator.Candidates` lists every place tried, also shown on screen). Stop.
 2. `COULD NOT LOAD THE WAD` + a message → the file is not a WAD or is cut short (`WadFile.Parse`, `MapLoader`,

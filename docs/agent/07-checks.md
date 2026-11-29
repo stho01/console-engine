@@ -204,6 +204,6 @@ From the Doom output folder (the one holding `Doom.exe`):
 ```powershell
 $env:DOOM_WAD; Test-Path .\DOOM1.WAD; Test-Path .\wad\DOOM1.WAD; Test-Path .\wad\freedoom1.wad; if (Test-Path .\DOOM1.WAD) { (Get-Item .\DOOM1.WAD).Length }
 ```
-All empty/False → no WAD where `WadLocator` looks ([P23](05-triage.md#p23) step 1). `get-freedoom.ps1` puts
+All empty/False → no WAD where `WadLocator` looks ([P23](05-triage.md#p23) step 1). `Examples/Doom/get-freedoom.ps1` puts
 `freedoom1.wad` in `Examples/Doom/wad/`; it reaches `wad\` here only after a rebuild. The shareware v1.9 `DOOM1.WAD`
 is 4 196 020 bytes; a much smaller file is likely cut short ([P23](05-triage.md#p23) step 2).
