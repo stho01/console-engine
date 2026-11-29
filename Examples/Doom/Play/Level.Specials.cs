@@ -78,6 +78,46 @@ public sealed partial class Level
         return true;
     }
 
+    /// <summary>
+    /// A monster of kind <paramref name="info"/> has finished dying. If it was the last of a boss kind on this map
+    /// and the player lives, starts the map's <see cref="BossDeath"/> special.
+    /// </summary>
+    public void OnMonsterDead(ThingInfo info)
+    {
+        var action = BossDeath.Find(Map.Name, info.DoomEdNum);
+        if (action == null || Player.Dead || AnyAlive(info))
+            return;
+
+        if (action.Effect == LineEffect.Exit)
+        {
+            Exited = true;
+            return;
+        }
+
+        foreach (var sector in Map.Sectors)
+        {
+            if (sector.Tag == BossDeath.SectorTag)
+                StartEffect(action, sector);
+        }
+    }
+
+    /// <summary>Whether a thing of kind <paramref name="info"/> is still alive.</summary>
+    private bool AnyAlive(ThingInfo info)
+    {
+        foreach (var chunk in _bodies.GetChunks())
+        {
+            var things = chunk.GetSpan<Thing>();
+            for (var i = 0; i < chunk.Count; i++)
+            {
+                ref var thing = ref things[i];
+                if (thing.Type == info.Id && thing.Health > 0 && !thing.Removed)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
     //**********************************************************
     //** internals: line actions
     //**********************************************************

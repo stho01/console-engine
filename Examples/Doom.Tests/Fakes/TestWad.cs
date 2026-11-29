@@ -13,12 +13,13 @@ namespace Doom.Tests.Fakes;
 /// Builds a tiny WAD in memory, so the tests need no real game data. Palette: colour i is grey (i, i, i); every light
 /// table maps a colour to itself. One 8 × 8 patch of colour <see cref="WallColor"/> makes the textures
 /// <c>STARTAN</c>, <c>SW1TEST</c> and <c>SW2TEST</c>; flats <c>FLOOR</c> (<see cref="FloorColor"/>), <c>CEIL</c>
-/// (<see cref="CeilingColor"/>) and <c>F_SKY1</c>. Map <c>E1M1</c>:
+/// (<see cref="CeilingColor"/>) and <c>F_SKY1</c>. One map, <c>E1M1</c> unless another name is given:
 /// <code>
 ///   room A (0..256 × 0..256)  | door (256..272 × 96..160, closed) |  room B (272..400 × 0..256, open sky)
 /// </code>
 /// The player starts in room A at (64, 128) facing east; a stimpack lies at (96, 128). Both door lines have special
-/// 1 (use to open); room B's east wall (line 13) has special 11 (exit switch).
+/// 1 (use to open); room B's east wall (line 13) has special 11 (exit switch). The door sector has tag 666
+/// (<see cref="BossDeath.SectorTag"/>).
 /// </summary>
 public static class TestWad
 {
@@ -31,12 +32,13 @@ public static class TestWad
     public const byte CeilingColor = 60;
     public const int ExitLine = 13;
     public const int DoorSector = 1;
+    public const string DefaultMap = "E1M1";
 
     //**********************************************************
     //** public methods
     //**********************************************************
 
-    public static byte[] Build()
+    public static byte[] Build(string map = DefaultMap)
     {
         var lumps = new List<(string, byte[])>
         {
@@ -54,22 +56,23 @@ public static class TestWad
             ("STIMA0", SolidPicture(4, 4, 200)),
             ("S_END", Array.Empty<byte>())
         };
-        lumps.AddRange(BuildMap());
+        lumps.AddRange(BuildMap(map));
         return Wad(lumps);
     }
 
     /// <summary>Loads the test WAD into the game's libraries.</summary>
-    public static (WadFile Wad, Palette Palette, TextureLibrary Textures, SpriteLibrary Sprites) Load()
+    public static (WadFile Wad, Palette Palette, TextureLibrary Textures, SpriteLibrary Sprites) Load(
+        string map = DefaultMap)
     {
-        var wad = WadFile.Parse(Build());
+        var wad = WadFile.Parse(Build(map));
         return (wad, Palette.Load(wad), TextureLibrary.Load(wad), SpriteLibrary.Load(wad));
     }
 
     /// <summary>A running level on the test map.</summary>
-    public static Level CreateLevel(PlayerLoadout loadout = null)
+    public static Level CreateLevel(PlayerLoadout loadout = null, string mapName = DefaultMap)
     {
-        var (wad, _, textures, sprites) = Load();
-        var map = MapLoader.Load(wad, "E1M1", textures);
+        var (wad, _, textures, sprites) = Load(mapName);
+        var map = MapLoader.Load(wad, mapName, textures);
         return Level.Create(map, textures, sprites, loadout ?? new PlayerLoadout());
     }
 
@@ -205,7 +208,7 @@ public static class TestWad
         return stream.ToArray();
     }
 
-    private static IEnumerable<(string, byte[])> BuildMap()
+    private static IEnumerable<(string, byte[])> BuildMap(string name)
     {
         (short X, short Y)[] vertices =
         [
@@ -311,13 +314,13 @@ public static class TestWad
         var sectorsLump = Lump(writer =>
         {
             Sector(writer, 0, 128, "FLOOR", "CEIL", 160);
-            Sector(writer, 0, 0, "FLOOR", "CEIL", 160);
+            Sector(writer, 0, 0, "FLOOR", "CEIL", 160, BossDeath.SectorTag);
             Sector(writer, 0, 128, "FLOOR", "F_SKY1", 200);
         });
 
         return
         [
-            ("E1M1", Array.Empty<byte>()),
+            (name, Array.Empty<byte>()),
             ("THINGS", thingsLump),
             ("LINEDEFS", linesLump),
             ("SIDEDEFS", sidesLump),
@@ -360,7 +363,7 @@ public static class TestWad
     }
 
     private static void Sector(BinaryWriter writer, short floor, short ceiling, string floorFlat, string ceilingFlat,
-        short light)
+        short light, short tag = 0)
     {
         writer.Write(floor);
         writer.Write(ceiling);
@@ -368,6 +371,6 @@ public static class TestWad
         writer.Write(Name(ceilingFlat));
         writer.Write(light);
         writer.Write((short)0);
-        writer.Write((short)0);
+        writer.Write(tag);
     }
 }

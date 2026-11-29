@@ -88,7 +88,10 @@ report 24-bit colour (`COLORTERM`) gets the dither; `CONSOLE_ENGINE_COLORS=truec
 - Play at 35 tics per second: movement with sliding, steps and gravity; doors (keyed too), lifts, floors, stairs,
   ceilings, crushers, teleports, exits, light specials, damaging and secret sectors; weapons from fist to BFG;
   pickups and power-ups; monsters that wake on sight or sound, chase, open doors, shoot, throw fireballs, bite and
-  charge; barrels that explode; kills, items, secrets and an intermission between maps.
+  charge; the Cyberdemon (rocket volleys) and the Spider Mastermind (bullet volleys), both unhurt by explosions;
+  Doom's boss deaths (E1M8's floor tagged 666 lowers when the last Baron dies, E2M8 and E3M8 end with their boss,
+  E4M6 opens its doors tagged 666, E4M8 lowers its floors tagged 666, `BossDeath`); barrels that explode; kills,
+  items, secrets and an intermission between maps.
 
 ## Two views: BSP and 3D mesh
 
@@ -119,7 +122,7 @@ Doom's, not a port of its code. The exact numbers are in
 | `Wad/` | `WadFile` (directory and lumps), `WadLocator` (where the WAD is looked for: `DOOM_WAD`, `DOOM1.WAD`, then `freedoom1.wad`) |
 | `Graphics/` | `Palette`, `Picture` (patch format), `Texture`/`Flat`, `TextureLibrary`, `SpriteLibrary`, `ConsoleShades` (256 → 16 colours with dithering) |
 | `Maps/` | `Map` and its geometry types, `MapLoader`, `MapNames` (map order) |
-| `Play/` | `Level` (split into movement and map collision, combat, monster rules, the player and specials), `Player`, `ThingTypes`/`ThingInfo`, `Animator`, `Weapons`, `LineActions`, `SectorMover` |
+| `Play/` | `Level` (split into movement and map collision, combat, monster rules, the player and specials), `Player`, `ThingTypes`/`ThingInfo`, `Animator`, `Weapons`, `LineActions`, `SectorMover`, `BossDeath` (what a boss's death starts) |
 | `Components/` | The ECS components of a thing: `Thing` (kind, flags, state, health), `Body` (position, footprint, sector), `Momentum`, `Animation`, `Monster`, `Missile`, `Explosive`, `Collectible` |
 | `Systems/` | One tic of the things: `PickupSystem`, `MonsterSystem`, `MissileSystem`, `DyingSystem`, `StaticThingSystem`. `Level.Tick` runs them after the player |
 | `Rendering/` | `IViewRenderer` (`ViewMode`), `WorldRenderer` (BSP), `WeaponRenderer`, `Automap`, `Hud`, `Presenter`, `FrameBuffer`, `Camera` |

@@ -267,17 +267,18 @@ Examples/
                                   WadLocator), Graphics/ (Palette, Picture, Texture/Flat, TextureLibrary, SpriteLibrary,
                                   ConsoleShades), Maps/ (Map, MapLoader, MapNames), Play/ (Level partials: the map,
                                   collision, damage and specials; Player, ThingTypes/ThingInfo, Animator, Weapons,
-                                  LineActions, SectorMover), Components/ (Thing, Body, Momentum, Animation, Monster,
-                                  Missile, Explosive, Tags), Systems/ (PickupSystem, MonsterSystem, MissileSystem,
-                                  DyingSystem, StaticThingSystem; run by Level.Tick), Rendering/ (IViewRenderer + ViewMode,
-                                  WorldRenderer (BSP), WeaponRenderer, Automap, Hud, Presenter, FrameBuffer, Camera;
+                                  LineActions, SectorMover, BossDeath), Components/ (Thing, Body, Momentum,
+                                  Animation, Monster, Missile, Explosive, Tags), Systems/ (PickupSystem,
+                                  MonsterSystem, MissileSystem, DyingSystem, StaticThingSystem; run by Level.Tick),
+                                  Rendering/ (IViewRenderer + ViewMode, WorldRenderer (BSP), WeaponRenderer, Automap,
+                                  Hud, Presenter, FrameBuffer, Camera;
                                   Meshes/: MeshRenderer on ConsoleEngine.Rendering3D, LevelMeshes, Visibility,
                                   SubsectorPolygons, ConvexPolygon, TextureCache, SpriteMeshes, MeshBuilder,
                                   PaletteQuantizer), Scenes/, GameAssets,
                                   Layout (Standard 160×100 / High 320×200), ResolutionPrompt (start-up choice),
                                   DoomTexts, README.md
   Doom.Tests/                     WAD, graphics, map, level (tic by tic), rendering (both layouts), mesh rendering,
-                                  Layout and ResolutionPrompt tests on Fakes/TestWad; RealWadTests (every map of
+                                  Layout, ResolutionPrompt and BossTests on Fakes/TestWad; RealWadTests (every map of
                                   a real WAD, ignored without one)
   TerraForM/Scenes/               GameScene, MenuScene, InputNameScene
   TerraForM/Commands/             Command, Move, Plant, Wait

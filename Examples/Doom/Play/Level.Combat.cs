@@ -171,7 +171,8 @@ public sealed partial class Level
 
     /// <summary>
     /// Damages every shootable thing within <paramref name="damage"/> world units of <paramref name="center"/> that
-    /// it can see: full damage at the centre, one point less per unit of distance (from the thing's edge).
+    /// it can see: full damage at the centre, one point less per unit of distance (from the thing's edge). Things
+    /// flagged <see cref="ThingFlags.NoRadiusDamage"/> are spared.
     /// </summary>
     public void RadiusDamage(Entity center, Entity source, int damage)
     {
@@ -184,7 +185,8 @@ public sealed partial class Level
             for (var i = 0; i < chunk.Count; i++)
             {
                 ref var thing = ref things[i];
-                if (entities[i] == center || thing.Removed || (thing.Flags & ThingFlags.Shootable) == 0)
+                if (entities[i] == center || thing.Removed || (thing.Flags & ThingFlags.Shootable) == 0
+                    || (thing.Flags & ThingFlags.NoRadiusDamage) != 0)
                     continue;
 
                 ref var body = ref bodies[i];
